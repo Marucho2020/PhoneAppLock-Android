@@ -33,7 +33,7 @@ It is designed for handing your unlocked phone to your child or someone else whi
 
 > **Note:** Pre-built `.apk` files will be uploaded under **Releases** in this repository.
 
-1. Download the latest **`ShieldLock.apk`** (or **`ShieldLock-debug.apk`**) from **Releases** onto your Android phone.
+1. Download the latest **`ShieldLock-release.apk`** from **Releases** onto your Android phone.
 2. Open the downloaded `.apk` file, allow **Install unknown apps** if prompted, and tap **Install**.
 3. Open **ShieldLock** for the first time and complete the quick setup:
    - Create a **backup PIN** (4 or 6 digits) and enable **Fingerprint / Face Unlock** (if available on your device).
@@ -57,9 +57,9 @@ For sideloaded APKs, Android may temporarily restrict certain settings:
 2. Double-click **`build_apk.bat`** in the project root folder.
    - The script automatically:
      - Detects **Java / JDK** and **Android SDK**.
-     - Decodes, copies (`%USERPROFILE%\.android\debug.keystore`), or generates a local `debug.keystore` using `keytool` if missing.
+     - Uses your existing `my-upload-key.jks` (or `KEYSTORE_PATH` / `STORE_PASSWORD` / `KEY_PASSWORD` environment variables), or automatically generates a local release signing key (`my-upload-key.jks`) if missing.
      - Downloads and extracts **Gradle 9.3.1** into `.gradle-local\` if Gradle is not already installed (reused for future builds).
-     - Builds the APK and copies it to **`ShieldLock-debug.apk`** in the project root folder.
+     - Builds the **Release APK** and copies it to **`ShieldLock-release.apk`** in the project root folder.
 3. If your phone is connected via USB with *USB Debugging* enabled, enter `Y` when prompted to install directly via ADB.
 
 #### Option B — Android Studio (Windows / macOS / Linux)
@@ -138,7 +138,7 @@ Phù hợp khi bạn mở khóa điện thoại đưa cho con hoặc người kh
 
 > **Lưu ý:** Bản cài đặt `.apk` sẽ được tác giả cập nhật tại mục **Releases** của kho mã nguồn này.
 
-1. Tải file **`ShieldLock.apk`** (hoặc **`ShieldLock-debug.apk`**) mới nhất từ mục **Releases** về điện thoại Android.
+1. Tải file **`ShieldLock-release.apk`** mới nhất từ mục **Releases** về điện thoại Android.
 2. Nhấn mở file `.apk` vừa tải → nếu máy hỏi quyền, bật **Cho phép cài đặt ứng dụng không rõ nguồn gốc** → chọn **Cài đặt**.
 3. Mở **ShieldLock** lần đầu và thực hiện 2 bước thiết lập nhanh:
    - Tạo **Mã PIN dự phòng** (4 hoặc 6 chữ số) và bật **Vân tay / Khuôn mặt** (nếu máy hỗ trợ).
@@ -162,9 +162,9 @@ Với file APK cài ngoài cửa hàng ứng dụng, Android có thể tạm kh�
 2. Chạy đúp file **`build_apk.bat`** ở thư mục gốc của dự án.
    - Script sẽ tự động:
      - Tìm **Java / JDK** và **Android SDK** trên máy.
-     - Giải mã, sao chép (`%USERPROFILE%\.android\debug.keystore`) hoặc tự tạo `debug.keystore` cục bộ bằng `keytool` nếu chưa có.
+     - Dùng `my-upload-key.jks` sẵn có (hoặc biến môi trường `KEYSTORE_PATH` / `STORE_PASSWORD` / `KEY_PASSWORD`), hoặc tự động tạo khóa ký Release cục bộ (`my-upload-key.jks`) nếu chưa có.
      - Tự động tải và giải nén đúng phiên bản **Gradle 9.3.1** vào thư mục cục bộ `.gradle-local\` nếu máy chưa cài Gradle (tái sử dụng cho các lần build sau).
-     - Build APK và xuất file **`ShieldLock-debug.apk`** ngay tại thư mục gốc.
+     - Build **bản Release** và đặt sẵn file **`ShieldLock-release.apk`** ngay tại thư mục gốc.
 3. Cuối quá trình, nếu bạn đã cắm điện thoại bật *Gỡ lỗi USB (USB Debugging)*, nhập `Y` để cài thẳng APK lên máy qua ADB.
 
 #### Cách B — Dùng Android Studio (Windows / macOS / Linux)

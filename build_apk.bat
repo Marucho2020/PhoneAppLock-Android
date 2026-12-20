@@ -4,7 +4,7 @@ setlocal
 cd /d "%~dp0"
 
 echo ========================================================
-echo   ShieldLock - Build Debug APK on Windows PC
+echo   ShieldLock - Build Release APK on Windows PC
 echo ========================================================
 echo.
 
@@ -56,39 +56,29 @@ if not defined ANDROID_SDK_ROOT (
 if not defined ANDROID_HOME set "ANDROID_HOME=%ANDROID_SDK_ROOT%"
 echo [OK] Android SDK: "%ANDROID_SDK_ROOT%"
 
-:: 3. Ensure debug.keystore exists locally (decode base64, copy default, or generate via keytool)
-if exist "debug.keystore" goto :KEYSTORE_READY
+:: 3. Configure Release signing keystore (matches app/build.gradle.kts release signingConfig)
+if not defined KEYSTORE_PATH set "KEYSTORE_PATH=%~dp0my-upload-key.jks"
+if not defined STORE_PASSWORD set "STORE_PASSWORD=shieldlock_release"
+if not defined KEY_PASSWORD set "KEY_PASSWORD=%STORE_PASSWORD%"
 
-if exist "debug.keystore.base64" (
-    echo [..] Decoding debug.keystore from debug.keystore.base64...
-    certutil -decode -f "debug.keystore.base64" "debug.keystore" >nul
-    if errorlevel 1 (
-        echo [ERROR] Failed to decode debug.keystore.base64.
-        pause
-        exit /b 1
-    )
-    echo [OK] Created debug.keystore from base64.
+if exist "%KEYSTORE_PATH%" (
+    echo [OK] Using existing release keystore: "%KEYSTORE_PATH%"
     goto :KEYSTORE_READY
 )
 
-if exist "%USERPROFILE%\.android\debug.keystore" (
-    echo [..] Copying default Android debug.keystore...
-    copy /y "%USERPROFILE%\.android\debug.keystore" "debug.keystore" >nul
-    echo [OK] Copied debug.keystore.
-    goto :KEYSTORE_READY
-)
-
-echo [..] debug.keystore not found. Generating a new local debug keystore...
+echo [..] Release keystore not found. Generating local signing key...
+echo      Path: "%KEYSTORE_PATH%"
+echo      Alias: upload (keep this file safe so future updates install cleanly)
 set "KEYTOOL_EXE="
 for %%I in ("%JAVA_EXE%") do set "KEYTOOL_EXE=%%~dpIkeytool.exe"
 if not exist "%KEYTOOL_EXE%" set "KEYTOOL_EXE=keytool"
-"%KEYTOOL_EXE%" -genkeypair -v -keystore "debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+"%KEYTOOL_EXE%" -genkeypair -v -keystore "%KEYSTORE_PATH%" -storepass "%STORE_PASSWORD%" -alias upload -keypass "%KEY_PASSWORD%" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ShieldLock,O=Personal,C=VN"
 if errorlevel 1 (
-    echo [ERROR] Failed to generate debug.keystore using keytool.
+    echo [ERROR] Failed to generate release keystore using keytool.
     pause
     exit /b 1
 )
-echo [OK] Generated new local debug.keystore.
+echo [OK] Generated local release keystore.
 
 :KEYSTORE_READY
 :: 4. Locate Gradle or automatically download Gradle 9.3.1 into .gradle-local
@@ -153,51 +143,53 @@ set "GRADLE_CMD=%GRADLE_LOCAL_BIN%"
 echo [OK] Gradle %GRADLE_VER% downloaded and extracted successfully.
 
 :RUN_BUILD
-:: 5. Build Debug APK
+:: 5. Build Release APK
 echo.
-echo [..] Building Debug APK (the first build may take a few minutes to download dependencies)...
+echo [..] Building Release APK (the first build may take a few minutes to download dependencies)...
 echo.
 
 if "%USE_WRAPPER_JAR%"=="1" (
-    "%JAVA_EXE%" "-Dorg.gradle.appname=gradlew" -classpath "%~dp0gradle\wrapper\gradle-wrapper.jar" org.gradle.wrapper.GradleWrapperMain :app:assembleDebug
+    "%JAVA_EXE%" "-Dorg.gradle.appname=gradlew" -classpath "%~dp0gradle\wrapper\gradle-wrapper.jar" org.gradle.wrapper.GradleWrapperMain :app:assembleRelease
 ) else (
-    call "%GRADLE_CMD%" :app:assembleDebug
+    call "%GRADLE_CMD%" :app:assembleRelease
 )
 
 if errorlevel 1 (
     echo.
-    echo [ERROR] Build failed. Please review the error log above.
+    echo [ERROR] Release build failed. Please review the error log above.
+    echo Note: If you already have your own my-upload-key.jks, set STORE_PASSWORD and KEY_PASSWORD before running.
     pause
     exit /b 1
 )
 
-set "APK_PATH=%~dp0app\build\outputs\apk\debug\app-debug.apk"
+set "APK_PATH=%~dp0app\build\outputs\apk\release\app-release.apk"
 if not exist "%APK_PATH%" (
-    echo [ERROR] Build completed, but APK was not found at: %APK_PATH%
+    echo [ERROR] Build completed, but Release APK was not found at: %APK_PATH%
     pause
     exit /b 1
 )
 
-copy /y "%APK_PATH%" "%~dp0ShieldLock-debug.apk" >nul
+set "OUTPUT_APK=%~dp0ShieldLock-release.apk"
+copy /y "%APK_PATH%" "%OUTPUT_APK%" >nul
 echo.
 echo ========================================================
-echo   BUILD SUCCESSFUL!
-echo   APK File: %~dp0ShieldLock-debug.apk
+echo   RELEASE BUILD SUCCESSFUL!
+echo   APK File: %OUTPUT_APK%
 echo ========================================================
 echo.
 
 :: 6. Optional direct install via ADB if a device is connected over USB
 set "ADB_EXE=%ANDROID_SDK_ROOT%\platform-tools\adb.exe"
 if exist "%ADB_EXE%" (
-    set /p INSTALL_NOW="Install APK directly to a USB-connected phone via ADB? (Y/N): "
+    set /p INSTALL_NOW="Install Release APK directly to a USB-connected phone via ADB? (Y/N): "
     if /i "%INSTALL_NOW%"=="Y" (
         echo [..] Checking connected devices...
         "%ADB_EXE%" devices
-        "%ADB_EXE%" install -r "%~dp0ShieldLock-debug.apk"
+        "%ADB_EXE%" install -r "%OUTPUT_APK%"
         if errorlevel 1 (
-            echo [WARNING] ADB install failed. Verify USB Debugging is enabled or copy ShieldLock-debug.apk manually.
+            echo [WARNING] ADB install failed. Verify USB Debugging is enabled or copy ShieldLock-release.apk manually.
         ) else (
-            echo [OK] ShieldLock installed successfully!
+            echo [OK] ShieldLock Release installed successfully!
         )
     )
 )
