@@ -1,0 +1,89 @@
+package com.example
+
+import android.os.Bundle
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.data.ThemeMode
+import com.example.ui.AppLockViewModel
+import com.example.ui.screens.ShieldLockRoot
+import com.example.ui.theme.ShieldLockTheme
+import com.example.util.BiometricHelper
+
+class MainActivity : AppCompatActivity() {
+
+    private val viewModel: AppLockViewModel by viewModels()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+
+        setContent {
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val isDark = when (uiState.config.themeMode) {
+                ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+            }
+
+            var autoPromptedThisResume by remember { mutableStateOf(false) }
+
+            val needsSelfAuth = uiState.isLoaded &&
+                uiState.config.isOnboardingCompleted &&
+                uiState.config.hasPinSet &&
+                uiState.config.isSelfGuardEnabled &&
+                !uiState.session.isSelfUnlocked
+
+            LaunchedEffect(needsSelfAuth) {
+                if (needsSelfAuth &&
+                    !autoPromptedThisResume &&
+                    uiState.config.isBiometricEnabled &&
+                    uiState.permissions.isBiometricAvailable &&
+                    viewModel.getRemainingLockoutSeconds() == 0
+                ) {
+                    autoPromptedThisResume = true
+                    triggerSelfBiometric()
+                } else if (!needsSelfAuth) {
+                    autoPromptedThisResume = false
+                }
+            }
+
+            ShieldLockTheme(darkTheme = isDark) {
+                ShieldLockRoot(
+                    uiState = uiState,
+                    viewModel = viewModel,
+                    onBiometricUnlockSelf = { triggerSelfBiometric() },
+                )
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.refreshPermissions()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        viewModel.onMainStopped()
+    }
+
+    private fun triggerSelfBiometric() {
+        BiometricHelper.showPrompt(
+            activity = this,
+            title = getString(R.string.lock_biometric_title, getString(R.string.app_name)),
+            subtitle = getString(R.string.lock_biometric_subtitle),
+            negativeButtonText = getString(R.string.lock_biometric_negative),
+            onSuccess = { viewModel.onSelfUnlocked() },
+            onFallbackToPin = { /* Stay on PIN keypad */ },
+        )
+    }
+}

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShieldLock</string>
+
+    <!-- Navigation -->
+    <string name="nav_shield">Bảo vệ</string>
+    <string name="nav_apps">Ứng dụng</string>
+    <string name="nav_settings">Cài đặt</string>
+
+    <!-- Common -->
+    <string name="action_continue">Tiếp tục</string>
+    <string name="action_back">Quay lại</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_confirm">Xác nhận</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_enable">Bật</string>
+    <string name="action_grant">Cấp quyền</string>
+    <string name="action_done">Xong</string>
+    <string name="action_skip">Để sau</string>
+    <string name="action_lock_now">Khóa ngay</string>
+    <string name="action_open_settings">Mở Cài đặt</string>
+    <string name="status_ready">Sẵn sàng</string>
+    <string name="status_granted">Đã cấp</string>
+    <string name="status_missing">Cần cấp</string>
+    <string name="status_on">Bật</string>
+    <string name="status_off">Tắt</string>
+    <string name="cd_app_icon">Biểu tượng ứng dụng</string>
+    <string name="cd_shield_logo">Biểu tượng khiên ShieldLock</string>
+    <string name="cd_toggle_language">Đổi ngôn ngữ</string>
+    <string name="cd_clear_search">Xóa tìm kiếm</string>
+    <string name="cd_delete_digit">Xóa số</string>
+    <string name="cd_use_biometric">Mở khóa bằng vân tay hoặc khuôn mặt</string>
+
+    <!-- Language & Theme -->
+    <string name="lang_auto">Tự động</string>
+    <string name="lang_vi">Tiếng Việt</string>
+    <string name="lang_en">English</string>
+    <string name="theme_system">Theo máy</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Bảo vệ ứng dụng công việc</string>
+    <string name="onboarding_welcome_subtitle">Giữ các ứng dụng nhắn tin và công việc luôn khóa khi đưa máy cho con — mở khóa thông minh theo phiên và cực kỳ tiết kiệm pin.</string>
+    <string name="onboarding_pin_length_label">Độ dài mã PIN</string>
+    <string name="onboarding_pin_4">4 số</string>
+    <string name="onboarding_pin_6">6 số</string>
+    <string name="onboarding_create_pin_title">Tạo mã PIN dự phòng</string>
+    <string name="onboarding_create_pin_subtitle">Dùng kèm vân tay hoặc khuôn mặt để mở khóa các ứng dụng đã chọn và vào ShieldLock.</string>
+    <string name="onboarding_confirm_pin_title">Xác nhận lại mã PIN</string>
+    <string name="onboarding_confirm_pin_subtitle">Nhập lại đúng mã PIN vừa tạo để kiểm tra.</string>
+    <string name="onboarding_pin_mismatch">Mã PIN không khớp. Vui lòng thử lại.</string>
+    <string name="onboarding_permissions_title">Hoàn tất thiết lập nhanh</string>
+    <string name="onboarding_permissions_subtitle">ShieldLock hoạt động 100% cục bộ, không cần tài khoản hay đám mây. Cấp các quyền hệ thống sau để dịch vụ khóa chạy ổn định.</string>
+    <string name="onboarding_bio_title">Vân tay / Khuôn mặt</string>
+    <string name="onboarding_bio_subtitle">Mở khóa ứng dụng nhanh hơn bằng sinh trắc học có sẵn trên máy.</string>
+    <string name="onboarding_bio_unavailable">Thiết bị chưa thiết lập vân tay hoặc khuôn mặt.</string>
+    <string name="onboarding_start_using">Bắt đầu bảo vệ</string>
+
+    <!-- Permissions -->
+    <string name="perm_usage_title">Truy cập dữ liệu sử dụng</string>
+    <string name="perm_usage_desc">Nhận biết khi ứng dụng bị khóa được mở với cơ chế sự kiện tiết kiệm pin.</string>
+    <string name="perm_overlay_title">Hiển thị trên ứng dụng khác</string>
+    <string name="perm_overlay_desc">Hiển thị màn hình khóa ngay lập tức khi mở ứng dụng được bảo vệ.</string>
+    <string name="perm_notif_title">Thông báo</string>
+    <string name="perm_notif_desc">Giữ bảo vệ ổn định trong nền và thêm nút \"Khóa ngay\" nhanh chóng.</string>
+    <string name="perm_battery_title">Không hạn chế pin</string>
+    <string name="perm_battery_desc">Tránh việc Android tự động tắt dịch vụ khóa nền sau thời gian dài.</string>
+    <string name="perm_battery_recommended">Khuyên dùng</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">ShieldLock</string>
+    <string name="dashboard_status_protecting">Đang bảo vệ</string>
+    <string name="dashboard_status_unlocked_session">Phiên đang mở</string>
+    <string name="dashboard_status_paused">Đang tạm tắt</string>
+    <string name="dashboard_status_setup_needed">Cần cấp quyền</string>
+    <string name="dashboard_status_no_apps">Chưa chọn ứng dụng</string>
+    <string name="dashboard_subtitle_protecting">Đang khóa và bảo vệ %1$d ứng dụng</string>
+    <string name="dashboard_subtitle_unlocked_session">Toàn bộ %1$d ứng dụng đang mở đến khi tắt màn hình</string>
+    <string name="dashboard_subtitle_paused">Bật công tắc để tiếp tục bảo vệ ứng dụng</string>
+    <string name="dashboard_subtitle_setup_needed">Cấp quyền Sử dụng &amp; Hiển thị trên ứng dụng khác</string>
+    <string name="dashboard_subtitle_no_apps">Chọn ứng dụng công việc cần khóa trong mục Ứng dụng</string>
+    <string name="dashboard_master_toggle">Bảo vệ tổng thể</string>
+    <string name="dashboard_battery_sleeping">Tiết kiệm pin tối đa • Giám sát đang tạm ngủ</string>
+    <string name="dashboard_mode_section_title">Chế độ khóa thông minh</string>
+    <string name="mode_session_title">Mở khóa theo phiên</string>
+    <string name="mode_session_badge">Mặc định</string>
+    <string name="mode_session_desc">Mở khóa 1 lần để dùng toàn bộ ứng dụng đã chọn cho đến khi tắt màn hình.</string>
+    <string name="mode_instant_title">Khóa ngay khi thoát</string>
+    <string name="mode_instant_desc">Tự động khóa lại ngay sau khi bạn thoát khỏi từng ứng dụng.</string>
+    <string name="dashboard_settings_tip_title">Bảo vệ ứng dụng Cài đặt</string>
+    <string name="dashboard_settings_tip_desc">Tránh trẻ nhỏ vô tình tắt quyền bảo vệ hoặc gỡ bỏ ShieldLock.</string>
+    <string name="dashboard_settings_tip_action">Khóa Cài đặt</string>
+    <string name="dashboard_health_title">Sẵn sàng bảo vệ</string>
+    <string name="dashboard_health_all_good">Đủ quyền &amp; đang chạy hoàn toàn cục bộ</string>
+    <string name="dashboard_manage_apps">Quản lý ứng dụng khóa</string>
+    <string name="dashboard_locked_count">Đã khóa %1$d</string>
+
+    <!-- Apps Screen -->
+    <string name="apps_title">Ứng dụng bảo vệ</string>
+    <string name="apps_search_hint">Tìm ứng dụng trên máy…</string>
+    <string name="apps_filter_all">Tất cả (%1$d)</string>
+    <string name="apps_filter_locked">Đang khóa (%1$d)</string>
+    <string name="apps_filter_unlocked">Chưa khóa (%1$d)</string>
+    <string name="apps_system_badge">Hệ thống</string>
+    <string name="apps_empty_search_title">Không tìm thấy ứng dụng</string>
+    <string name="apps_empty_search_desc">Thử từ khóa khác hoặc đổi bộ lọc ở trên.</string>
+    <string name="apps_empty_locked_title">Chưa có ứng dụng bị khóa</string>
+    <string name="apps_empty_locked_desc">Chuyển sang Tất cả và gạt bật các ứng dụng bạn muốn bảo vệ.</string>
+    <string name="apps_loading">Đang tải danh sách ứng dụng…</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_section_security">Bảo mật</string>
+    <string name="settings_biometric_title">Mở khóa sinh trắc học</string>
+    <string name="settings_biometric_desc">Dùng vân tay hoặc khuôn mặt trên màn hình khóa</string>
+    <string name="settings_change_pin_title">Đổi mã PIN</string>
+    <string name="settings_change_pin_desc">Đang dùng mã PIN %1$d chữ số</string>
+    <string name="settings_self_guard_title">Tự bảo vệ ShieldLock</string>
+    <string name="settings_self_guard_desc">Luôn yêu cầu xác thực mỗi khi mở ứng dụng này</string>
+    <string name="settings_section_background">Chạy nền &amp; Pin</string>
+    <string name="settings_boot_title">Tự chạy khi khởi động máy</string>
+    <string name="settings_boot_desc">Tự động bật lại bảo vệ sau khi khởi động lại thiết bị</string>
+    <string name="settings_battery_note">Bộ giám sát tạm ngủ hoàn toàn khi tắt màn hình hoặc khi phiên đã mở khóa, giúp tối ưu pin tối đa.</string>
+    <string name="settings_section_appearance">Giao diện &amp; Ngôn ngữ</string>
+    <string name="settings_theme_title">Giao diện</string>
+    <string name="settings_language_title">Ngôn ngữ</string>
+    <string name="settings_section_privacy">Quyền riêng tư</string>
+    <string name="settings_privacy_desc">100% cục bộ và ngoại tuyến. Không đăng nhập, không đám mây, không dùng Internet, không dữ liệu nào rời khỏi máy.</string>
+    <string name="settings_version">Phiên bản %1$s</string>
+
+    <!-- Change PIN Dialog -->
+    <string name="change_pin_verify_title">Nhập mã PIN hiện tại</string>
+    <string name="change_pin_new_title">Nhập mã PIN mới</string>
+    <string name="change_pin_confirm_title">Xác nhận mã PIN mới</string>
+    <string name="change_pin_success">Đã cập nhật mã PIN</string>
+
+    <!-- Lock Screen -->
+    <string name="lock_self_title">Mở khóa ShieldLock</string>
+    <string name="lock_app_subtitle">Nhập mã PIN hoặc xác thực sinh trắc học để tiếp tục</string>
+    <string name="lock_mode_hint_session">Mở toàn bộ ứng dụng đã chọn đến khi tắt màn hình</string>
+    <string name="lock_mode_hint_instant">Tự động khóa lại khi thoát ứng dụng này</string>
+    <string name="lock_wrong_pin">Sai mã PIN (%1$d/%2$d)</string>
+    <string name="lock_too_many_attempts">Thử sai quá nhiều lần. Vui lòng đợi %1$d giây</string>
+    <string name="lock_biometric_title">Mở khóa %1$s</string>
+    <string name="lock_biometric_subtitle">Xác thực vân tay hoặc khuôn mặt</string>
+    <string name="lock_biometric_negative">Dùng mã PIN</string>
+    <string name="lock_return_home">Về màn hình chính</string>
+
+    <!-- Notification -->
+    <string name="notif_channel_name">Bảo vệ ShieldLock</string>
+    <string name="notif_channel_desc">Hiển thị trạng thái bảo vệ và nút Khóa ngay nhanh chóng</string>
+    <string name="notif_title_guarding">ShieldLock đang hoạt động</string>
+    <string name="notif_body_guarding">Đang bảo vệ %1$d ứng dụng cục bộ</string>
+    <string name="notif_title_session_open">Phiên đang mở khóa</string>
+    <string name="notif_body_session_open">Các ứng dụng đã chọn mở đến khi tắt màn hình</string>
+    <string name="notif_action_lock_now">Khóa ngay</string>
+</resources>

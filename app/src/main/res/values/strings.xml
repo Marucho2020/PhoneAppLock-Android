@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShieldLock</string>
+
+    <!-- Navigation -->
+    <string name="nav_shield">Shield</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="action_continue">Continue</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_save">Save</string>
+    <string name="action_enable">Enable</string>
+    <string name="action_grant">Grant</string>
+    <string name="action_done">Done</string>
+    <string name="action_skip">Skip for now</string>
+    <string name="action_lock_now">Lock now</string>
+    <string name="action_open_settings">Open Settings</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_granted">Granted</string>
+    <string name="status_missing">Needed</string>
+    <string name="status_on">On</string>
+    <string name="status_off">Off</string>
+    <string name="cd_app_icon">App icon</string>
+    <string name="cd_shield_logo">ShieldLock shield logo</string>
+    <string name="cd_toggle_language">Switch language</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_delete_digit">Delete digit</string>
+    <string name="cd_use_biometric">Use fingerprint or face unlock</string>
+
+    <!-- Language & Theme -->
+    <string name="lang_auto">Auto</string>
+    <string name="lang_vi">Tiếng Việt</string>
+    <string name="lang_en">English</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Protect your work apps</string>
+    <string name="onboarding_welcome_subtitle">Keep work chats and sensitive apps locked when handing your phone to your child — with smart session unlock and near-zero battery drain.</string>
+    <string name="onboarding_pin_length_label">PIN Length</string>
+    <string name="onboarding_pin_4">4 digits</string>
+    <string name="onboarding_pin_6">6 digits</string>
+    <string name="onboarding_create_pin_title">Create your backup PIN</string>
+    <string name="onboarding_create_pin_subtitle">Used alongside fingerprint or face unlock to access protected apps and ShieldLock settings.</string>
+    <string name="onboarding_confirm_pin_title">Confirm your PIN</string>
+    <string name="onboarding_confirm_pin_subtitle">Re-enter the same PIN to verify.</string>
+    <string name="onboarding_pin_mismatch">PINs do not match. Try again.</string>
+    <string name="onboarding_permissions_title">Finish quick setup</string>
+    <string name="onboarding_permissions_subtitle">ShieldLock runs 100% locally with no account or cloud sync. Grant these standard permissions so background locking works reliably.</string>
+    <string name="onboarding_bio_title">Fingerprint / Face Unlock</string>
+    <string name="onboarding_bio_subtitle">Unlock protected apps faster with your device biometrics.</string>
+    <string name="onboarding_bio_unavailable">No biometric enrolled on this device yet.</string>
+    <string name="onboarding_start_using">Start protecting</string>
+
+    <!-- Permissions -->
+    <string name="perm_usage_title">Usage Access</string>
+    <string name="perm_usage_desc">Detects when a protected app opens using low-power delta events.</string>
+    <string name="perm_overlay_title">Display over other apps</string>
+    <string name="perm_overlay_desc">Shows the lock screen immediately when a protected app is launched.</string>
+    <string name="perm_notif_title">Notifications</string>
+    <string name="perm_notif_desc">Keeps protection active and adds a quick \"Lock now\" button.</string>
+    <string name="perm_battery_title">Unrestricted battery</string>
+    <string name="perm_battery_desc">Prevents Android from stopping background protection unexpectedly.</string>
+    <string name="perm_battery_recommended">Recommended</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">ShieldLock</string>
+    <string name="dashboard_status_protecting">Protection Active</string>
+    <string name="dashboard_status_unlocked_session">Session Unlocked</string>
+    <string name="dashboard_status_paused">Protection Paused</string>
+    <string name="dashboard_status_setup_needed">Permissions Required</string>
+    <string name="dashboard_status_no_apps">Select Apps to Protect</string>
+    <string name="dashboard_subtitle_protecting">%1$d apps locked and guarded</string>
+    <string name="dashboard_subtitle_unlocked_session">All %1$d apps open until screen turns off</string>
+    <string name="dashboard_subtitle_paused">Tap switch to resume guarding your apps</string>
+    <string name="dashboard_subtitle_setup_needed">Grant Usage Access &amp; Overlay to lock apps</string>
+    <string name="dashboard_subtitle_no_apps">Add work or messaging apps in the Apps tab</string>
+    <string name="dashboard_master_toggle">Master protection</string>
+    <string name="dashboard_battery_sleeping">Battery saver active • Monitor paused</string>
+    <string name="dashboard_mode_section_title">Lock Mode</string>
+    <string name="mode_session_title">Session Unlock</string>
+    <string name="mode_session_badge">Default</string>
+    <string name="mode_session_desc">Unlock once to keep all selected apps open until your screen turns off.</string>
+    <string name="mode_instant_title">Instant Re-lock</string>
+    <string name="mode_instant_desc">Re-lock each app automatically right after you leave it.</string>
+    <string name="dashboard_settings_tip_title">Protect System Settings</string>
+    <string name="dashboard_settings_tip_desc">Prevent children from turning off permissions or uninstalling ShieldLock.</string>
+    <string name="dashboard_settings_tip_action">Lock Settings</string>
+    <string name="dashboard_health_title">Protection Readiness</string>
+    <string name="dashboard_health_all_good">All permissions ready &amp; running locally</string>
+    <string name="dashboard_manage_apps">Manage Locked Apps</string>
+    <string name="dashboard_locked_count">%1$d locked</string>
+
+    <!-- Apps Screen -->
+    <string name="apps_title">Protected Apps</string>
+    <string name="apps_search_hint">Search installed apps…</string>
+    <string name="apps_filter_all">All (%1$d)</string>
+    <string name="apps_filter_locked">Locked (%1$d)</string>
+    <string name="apps_filter_unlocked">Unlocked (%1$d)</string>
+    <string name="apps_system_badge">System</string>
+    <string name="apps_empty_search_title">No matching apps</string>
+    <string name="apps_empty_search_desc">Try a different keyword or switch the filter above.</string>
+    <string name="apps_empty_locked_title">No locked apps yet</string>
+    <string name="apps_empty_locked_desc">Switch to All and toggle any app you want to protect from accidental taps.</string>
+    <string name="apps_loading">Loading installed apps…</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_security">Security</string>
+    <string name="settings_biometric_title">Biometric unlock</string>
+    <string name="settings_biometric_desc">Use fingerprint or face recognition on lock screens</string>
+    <string name="settings_change_pin_title">Change PIN</string>
+    <string name="settings_change_pin_desc">Currently using %1$d-digit PIN</string>
+    <string name="settings_self_guard_title">ShieldLock self-guard</string>
+    <string name="settings_self_guard_desc">Always require authentication to open ShieldLock</string>
+    <string name="settings_section_background">Background &amp; Battery</string>
+    <string name="settings_boot_title">Auto-start on boot</string>
+    <string name="settings_boot_desc">Resume protection automatically after restarting device</string>
+    <string name="settings_battery_note">Zero-idle monitor pauses completely when your screen is off or your session is unlocked.</string>
+    <string name="settings_section_appearance">Appearance &amp; Language</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_section_privacy">Privacy</string>
+    <string name="settings_privacy_desc">100% offline and local. No login, no cloud sync, no internet permission, no data leaves your device.</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Change PIN Dialog -->
+    <string name="change_pin_verify_title">Enter current PIN</string>
+    <string name="change_pin_new_title">Enter new PIN</string>
+    <string name="change_pin_confirm_title">Confirm new PIN</string>
+    <string name="change_pin_success">PIN updated</string>
+
+    <!-- Lock Screen -->
+    <string name="lock_self_title">Unlock ShieldLock</string>
+    <string name="lock_app_subtitle">Enter PIN or verify biometrics to continue</string>
+    <string name="lock_mode_hint_session">Unlocks all protected apps until screen turns off</string>
+    <string name="lock_mode_hint_instant">Locks again when you exit this app</string>
+    <string name="lock_wrong_pin">Incorrect PIN (%1$d/%2$d)</string>
+    <string name="lock_too_many_attempts">Too many attempts. Try again in %1$ds</string>
+    <string name="lock_biometric_title">Unlock %1$s</string>
+    <string name="lock_biometric_subtitle">Verify your fingerprint or face</string>
+    <string name="lock_biometric_negative">Use PIN</string>
+    <string name="lock_return_home">Back to Home</string>
+
+    <!-- Notification -->
+    <string name="notif_channel_name">ShieldLock Protection</string>
+    <string name="notif_channel_desc">Shows protection status and provides quick Lock now action</string>
+    <string name="notif_title_guarding">ShieldLock is active</string>
+    <string name="notif_body_guarding">Guarding %1$d apps locally</string>
+    <string name="notif_title_session_open">Session unlocked</string>
+    <string name="notif_body_session_open">All protected apps stay open until screen off</string>
+    <string name="notif_action_lock_now">Lock now</string>
+</resources>
