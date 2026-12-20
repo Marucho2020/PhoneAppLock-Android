@@ -1,12 +1,129 @@
 # ShieldLock
 
-Ứng dụng khóa ứng dụng cá nhân trên Android, chạy **100% cục bộ** (không tài khoản, không đám mây, không dùng Internet), tối ưu pin tối đa và hỗ trợ giao diện **Tiếng Việt / English** tự động Sáng / Tối.
-
-Phù hợp khi bạn mở khóa điện thoại đưa cho con hoặc người khác dùng tạm mà vẫn muốn giữ an toàn cho các ứng dụng công việc, nhắn tin, email, ngân hàng...
+**English** | [Tiếng Việt](#tiếng-việt)
 
 ---
 
-## Tính năng nổi bật
+## English
+
+**ShieldLock** is a personal Android app locker that runs **100% locally** (no account, no cloud sync, no internet permission), optimizes battery usage with zero-idle monitoring, and supports automatic Light / Dark themes plus **English / Vietnamese** UI.
+
+It is designed for handing your unlocked phone to your child or someone else while keeping work, messaging, email, and banking apps safely locked.
+
+### Preview
+
+| Shield Dashboard (Light) | Protected Apps | Lock Screen (Dark) |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/dashboard.jpg" alt="ShieldLock Dashboard" width="240" /> | <img src="docs/screenshots/apps.jpg" alt="ShieldLock Protected Apps" width="240" /> | <img src="docs/screenshots/lock-dark.jpg" alt="ShieldLock Lock Screen" width="240" /> |
+
+*(UI preview mockups matching the app design; replace files in `docs/screenshots/` with device captures anytime.)*
+
+### Key Features
+
+- **2 Smart Lock Modes**:
+  - **Session Unlock (Default):** Authenticate **once** to unlock all selected apps until the **screen turns off** (includes a quick **Lock now** button on the dashboard and notification so you can re-lock instantly before handing over the phone).
+  - **Instant Re-lock:** Automatically re-locks each protected app right after you leave it or switch to another app.
+- **Fingerprint / Face Unlock + Backup PIN:** Uses system `BiometricPrompt` together with a 4- or 6-digit PIN stored locally as a salted `PBKDF2WithHmacSHA256` hash. Includes a 30-second lockout after 5 consecutive wrong attempts.
+- **Self-Guard Protection:** Always requires authentication to open **ShieldLock** itself, plus a one-tap suggestion to lock **System Settings** so children cannot accidentally disable permissions or uninstall the app.
+- **Battery-Optimized (*Zero-Idle Monitoring*):** Monitoring stops completely (**0% CPU**) when the screen is off, when the session is unlocked (Session mode), or when master protection is paused.
+- **Strict Local Privacy:** No `INTERNET` permission, no ads, no analytics, no `AccessibilityService`, and no `QUERY_ALL_PACKAGES`.
+- **Clean Adaptive UI:** Follows system Light / Dark mode automatically and includes a quick **EN / VI** switcher right on the home screen.
+
+### 1. Install the APK (For Users)
+
+> **Note:** Pre-built `.apk` files will be uploaded under **Releases** in this repository.
+
+1. Download the latest **`ShieldLock.apk`** (or **`ShieldLock-debug.apk`**) from **Releases** onto your Android phone.
+2. Open the downloaded `.apk` file, allow **Install unknown apps** if prompted, and tap **Install**.
+3. Open **ShieldLock** for the first time and complete the quick setup:
+   - Create a **backup PIN** (4 or 6 digits) and enable **Fingerprint / Face Unlock** (if available on your device).
+   - Grant the two standard system permissions: **Usage Access** and **Display over other apps**.
+4. *(Recommended)* Allow **Notifications** (for the quick *Lock now* action), set battery usage to **Unrestricted**, and tap the suggestion to lock **System Settings**.
+
+#### Tip for Android 13 / 14 / 15 if Permission Toggles Are Greyed Out
+For sideloaded APKs, Android may temporarily restrict certain settings:
+1. Open **Settings → Apps → ShieldLock**.
+2. Tap the **⋮ (three dots)** menu in the top-right corner → **Allow restricted settings**.
+3. Return to **ShieldLock** and enable the permissions normally.
+
+### 2. Build the APK from Source (On PC)
+
+#### Requirements
+- **JDK 17+** (or **Android Studio**, which bundles JDK and Android SDK).
+- **Android SDK** (`platform-tools` and `build-tools`).
+
+#### Option A — Windows (One-Click `build_apk.bat`)
+1. Clone or download and extract the repository.
+2. Double-click **`build_apk.bat`** in the project root folder.
+   - The script automatically:
+     - Detects **Java / JDK** and **Android SDK**.
+     - Decodes, copies (`%USERPROFILE%\.android\debug.keystore`), or generates a local `debug.keystore` using `keytool` if missing.
+     - Downloads and extracts **Gradle 9.3.1** into `.gradle-local\` if Gradle is not already installed (reused for future builds).
+     - Builds the APK and copies it to **`ShieldLock-debug.apk`** in the project root folder.
+3. If your phone is connected via USB with *USB Debugging* enabled, enter `Y` when prompted to install directly via ADB.
+
+#### Option B — Android Studio (Windows / macOS / Linux)
+1. Open **Android Studio** → **Open** → select the project root folder.
+2. Wait for Gradle sync to finish.
+3. Go to **Build → Build Bundle(s) / APK(s) → Build APK(s)**. The APK will be generated at:
+   ```text
+   app/build/outputs/apk/debug/app-debug.apk
+   ```
+   Or connect a phone via USB and click **Run (▶)** to install directly.
+
+#### Option C — Command Line (macOS / Linux)
+From the project root directory, run:
+```bash
+./gradlew :app:assembleDebug
+```
+*(If `gradlew` is not present, run `gradle :app:assembleDebug` using Gradle 9.3.1+.)*
+
+The APK output path is:
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+### 3. Permissions Used
+
+| Permission | Purpose |
+| :--- | :--- |
+| `PACKAGE_USAGE_STATS` | Detects foreground app transitions using low-power delta events. |
+| `SYSTEM_ALERT_WINDOW` | Displays the lock screen immediately when a protected app opens. |
+| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | Keeps protection reliable while the screen is on and locked. |
+| `POST_NOTIFICATIONS` | Shows lightweight protection status and the quick **Lock now** button. |
+| `RECEIVE_BOOT_COMPLETED` | Automatically resumes protection after device reboot (optional in Settings). |
+| `USE_BIOMETRIC` | Authenticates fingerprint or face unlock via standard Android `BiometricPrompt`. |
+
+No `INTERNET` permission is declared. No data ever leaves your device.
+
+### 4. Troubleshooting
+
+- **Background service killed by OEM battery saver (Xiaomi, OPPO, Vivo, Samsung, etc.):**
+  Set **ShieldLock** battery mode to **Unrestricted** and enable **Autostart** if your device provides it.
+- **Signature conflict when updating:**
+  Each PC generates its own `debug.keystore`. If switching between a self-built APK and a Release APK, uninstall the previous version first.
+- **Forgot backup PIN:**
+  Because all data is strictly local with no cloud account, clear app data or uninstall/reinstall **ShieldLock** to set a new PIN.
+
+---
+
+## Tiếng Việt
+
+[English](#english) | **Tiếng Việt**
+
+**ShieldLock** là ứng dụng khóa ứng dụng cá nhân trên Android, chạy **100% cục bộ** (không tài khoản, không đám mây, không dùng Internet), tối ưu pin tối đa và hỗ trợ giao diện **Tiếng Việt / English** tự động Sáng / Tối.
+
+Phù hợp khi bạn mở khóa điện thoại đưa cho con hoặc người khác dùng tạm mà vẫn muốn giữ an toàn cho các ứng dụng công việc, nhắn tin, email, ngân hàng...
+
+### Xem trước giao diện
+
+| Trang chủ Bảo vệ (Sáng) | Danh sách Ứng dụng | Màn hình Khóa (Tối) |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/dashboard.jpg" alt="Giao diện chính ShieldLock" width="240" /> | <img src="docs/screenshots/apps.jpg" alt="Danh sách ứng dụng bảo vệ" width="240" /> | <img src="docs/screenshots/lock-dark.jpg" alt="Màn hình khóa ShieldLock" width="240" /> |
+
+*(Ảnh minh họa giao diện sát với thiết kế thực tế của ứng dụng; bạn có thể thay bằng ảnh chụp trực tiếp từ điện thoại trong `docs/screenshots/` bất kỳ lúc nào.)*
+
+### Tính năng nổi bật
 
 - **2 chế độ khóa thông minh**:
   - **Mở khóa theo phiên (Mặc định):** Xác thực mở khóa **1 lần duy nhất** để dùng toàn bộ ứng dụng đã chọn cho đến khi **tắt màn hình** (có thêm nút **Khóa ngay** trên trang chủ và thanh thông báo để khóa lại tức thì trước khi đưa máy cho con).
@@ -17,44 +134,40 @@ Phù hợp khi bạn mở khóa điện thoại đưa cho con hoặc người kh
 - **Quyền riêng tư tuyệt đối:** Không yêu cầu quyền `INTERNET`, không quảng cáo, không thu thập dữ liệu, không dùng `AccessibilityService`, không dùng `QUERY_ALL_PACKAGES`.
 - **Giao diện hiện đại:** Tự động theo chế độ Sáng / Tối của máy, chuyển đổi nhanh Tiếng Việt / English ngay trên màn hình chính.
 
----
-
-## 1. Cài đặt nhanh bằng file APK (dành cho người dùng)
+### 1. Cài đặt nhanh bằng file APK (dành cho người dùng)
 
 > **Lưu ý:** Bản cài đặt `.apk` sẽ được tác giả cập nhật tại mục **Releases** của kho mã nguồn này.
 
 1. Tải file **`ShieldLock.apk`** (hoặc **`ShieldLock-debug.apk`**) mới nhất từ mục **Releases** về điện thoại Android.
-2. Nhấn mở file `.apk` vừa tải -> nếu máy hỏi quyền, bật **Cho phép cài đặt ứng dụng không rõ nguồn gốc** -> chọn **Cài đặt**.
+2. Nhấn mở file `.apk` vừa tải → nếu máy hỏi quyền, bật **Cho phép cài đặt ứng dụng không rõ nguồn gốc** → chọn **Cài đặt**.
 3. Mở **ShieldLock** lần đầu và thực hiện 2 bước thiết lập nhanh:
    - Tạo **Mã PIN dự phòng** (4 hoặc 6 chữ số) và bật **Vân tay / Khuôn mặt** (nếu máy hỗ trợ).
    - Cấp 2 quyền hệ thống tiêu chuẩn: **Truy cập dữ liệu sử dụng (Usage Access)** và **Hiển thị trên ứng dụng khác (Display over other apps)**.
 4. *(Khuyên dùng)* Bật **Thông báo** (để có nút *Khóa ngay* nhanh), chọn **Không hạn chế pin** để Android không tự tắt dịch vụ nền, và bật khóa ứng dụng **Cài đặt hệ thống** ngay từ gợi ý trên trang chủ.
 
-### Mẹo cho Android 13 / 14 / 15 nếu nút cấp quyền bị mờ
+#### Mẹo cho Android 13 / 14 / 15 nếu nút cấp quyền bị mờ
 Với file APK cài ngoài cửa hàng ứng dụng, Android có thể tạm khóa quyền nhạy cảm:
 1. Vào **Cài đặt → Ứng dụng → ShieldLock**.
 2. Nhấn biểu tượng **⋮ (ba chấm)** ở góc trên bên phải → chọn **Cho phép cài đặt bị hạn chế (Allow restricted settings)**.
 3. Quay lại **ShieldLock** và cấp quyền bình thường.
 
----
+### 2. Tự build file APK từ mã nguồn trên máy tính
 
-## 2. Tự build file APK từ mã nguồn trên máy tính
-
-### Yêu cầu tối thiểu
+#### Yêu cầu tối thiểu
 - **JDK 17** trở lên (hoặc cài sẵn **Android Studio** — đã đi kèm sẵn JDK & SDK).
 - **Android SDK** (`platform-tools` và `build-tools`).
 
-### Cách A — Windows (1 chạm bằng `build_apk.bat`)
+#### Cách A — Windows (1 chạm bằng `build_apk.bat`)
 1. Tải hoặc `git clone` mã nguồn này về máy tính (giải nén nếu tải dạng ZIP).
 2. Chạy đúp file **`build_apk.bat`** ở thư mục gốc của dự án.
    - Script sẽ tự động:
      - Tìm **Java / JDK** và **Android SDK** trên máy.
-     - Sao chép hoặc tạo `debug.keystore` cục bộ bằng `keytool` nếu chưa có.
+     - Giải mã, sao chép (`%USERPROFILE%\.android\debug.keystore`) hoặc tự tạo `debug.keystore` cục bộ bằng `keytool` nếu chưa có.
      - Tự động tải và giải nén đúng phiên bản **Gradle 9.3.1** vào thư mục cục bộ `.gradle-local\` nếu máy chưa cài Gradle (tái sử dụng cho các lần build sau).
      - Build APK và xuất file **`ShieldLock-debug.apk`** ngay tại thư mục gốc.
-3. Cuối quá trình, nếu bạn đã cắm điện thoại bật *Gỡ lỗi USB (USB Debugging)*, script sẽ hỏi `Y/N` để cài thẳng APK lên máy qua ADB.
+3. Cuối quá trình, nếu bạn đã cắm điện thoại bật *Gỡ lỗi USB (USB Debugging)*, nhập `Y` để cài thẳng APK lên máy qua ADB.
 
-### Cách B — Dùng Android Studio (Windows / macOS / Linux)
+#### Cách B — Dùng Android Studio (Windows / macOS / Linux)
 1. Mở **Android Studio** → chọn **Open** → trỏ tới thư mục dự án.
 2. Chờ Gradle đồng bộ xong.
 3. Chọn **Build → Build Bundle(s) / APK(s) → Build APK(s)** để xuất file `.apk` tại:
@@ -63,7 +176,7 @@ Với file APK cài ngoài cửa hàng ứng dụng, Android có thể tạm kh�
    ```
    Hoặc cắm cáp USB (bật *USB Debugging*) và nhấn **Run (▶)** để cài trực tiếp lên điện thoại.
 
-### Cách C — Dòng lệnh (macOS / Linux)
+#### Cách C — Dòng lệnh (macOS / Linux)
 Tại thư mục gốc của dự án, chạy:
 ```bash
 ./gradlew :app:assembleDebug
@@ -75,9 +188,7 @@ File APK sau khi build nằm tại:
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
----
-
-## 3. Quyền hệ thống sử dụng
+### 3. Quyền hệ thống sử dụng
 
 | Quyền | Mục đích |
 | :--- | :--- |
@@ -90,9 +201,7 @@ app/build/outputs/apk/debug/app-debug.apk
 
 Ứng dụng **không** khai báo quyền `INTERNET`, không gửi bất kỳ dữ liệu nào ra khỏi thiết bị của bạn.
 
----
-
-## 4. Xử lý sự cố thường gặp
+### 4. Xử lý sự cố thường gặp
 
 - **Dịch vụ nền bị dừng trên một số hãng máy (Xiaomi, OPPO, Vivo, Samsung...):**
   Vào *Cài đặt pin* của máy, đặt **ShieldLock** sang **Không hạn chế (Unrestricted)** và bật quyền **Tự khởi chạy (Autostart)** nếu có.
@@ -100,12 +209,3 @@ app/build/outputs/apk/debug/app-debug.apk
   Do mỗi máy tự build bằng `debug.keystore` riêng khác nhau, nếu chuyển từ bản tự build sang bản trong Releases (hoặc ngược lại), hãy gỡ bản cũ trước khi cài bản mới.
 - **Quên mã PIN dự phòng:**
   Vì ứng dụng lưu hoàn toàn cục bộ và không dùng tài khoản đám mây, nếu quên PIN hãy gỡ cài đặt (hoặc xóa dữ liệu ứng dụng) rồi thiết lập lại từ đầu.
-
----
-
-## English Summary
-
-**ShieldLock** is a lightweight, 100% offline local Android app locker designed to protect work and messaging apps when sharing your phone. It features two smart modes (**Session Unlock until screen off** with a quick *Lock now* action, and **Instant Re-lock on exit**), **Biometric + local salted PBKDF2 PIN** unlock, self-guard protection with a one-tap suggestion to lock System Settings, zero-idle battery monitoring, and automatic Light/Dark + Vietnamese/English UI.
-
-- **Install APK:** Download the latest APK from **Releases** (once uploaded), install it on your device, and grant *Usage Access* and *Display over other apps* (on Android 13+, enable *Allow restricted settings* from App Info if needed).
-- **Build on PC:** On Windows, double-click **`build_apk.bat`** (auto-detects JDK/SDK, creates/copies `debug.keystore`, and auto-downloads Gradle 9.3.1 if missing). Or open the project in Android Studio and run **Build → Build APK(s)** (`app/build/outputs/apk/debug/app-debug.apk`).
