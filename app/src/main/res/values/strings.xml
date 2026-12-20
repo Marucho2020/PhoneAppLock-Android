@@ -67,6 +67,11 @@
     <string name="perm_battery_title">Unrestricted battery</string>
     <string name="perm_battery_desc">Prevents Android from stopping background protection unexpectedly.</string>
     <string name="perm_battery_recommended">Recommended</string>
+    <string name="perm_restricted_title">Android 13+: Allow Restricted Settings</string>
+    <string name="perm_restricted_steps">If a permission toggle is blocked or greyed out:\n1. Tap \"Open App Info\" below.\n2. Tap ⋮ (top-right corner) → Allow restricted settings.\n3. Confirm with your PIN/biometrics, then return here to grant permissions.</string>
+    <string name="perm_restricted_open_app_info">Open App Info</string>
+    <string name="perm_security_warning_title">Security Notice &amp; Disclaimer</string>
+    <string name="perm_security_warning_body">Before enabling restricted settings for ANY sideloaded app, always verify its trustworthiness first. Never blindly trust external APK files — review the source code yourself (or use AI tools to audit it) and prefer building the APK directly on your own PC. We are not responsible for any tampered, spoofed, or infected APK obtained from untrusted sources.</string>
 
     <!-- Dashboard -->
     <string name="dashboard_title">ShieldLock</string>

@@ -41,12 +41,14 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.QueryStats
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -268,6 +270,7 @@ fun OnboardingScreen(
                             }
                         },
                         onRequestBattery = { PermissionHelper.openBatteryOptimizationSettings(context) },
+                        onOpenAppInfo = { PermissionHelper.openAppInfoSettings(context) },
                         onFinish = { onComplete(createdPin, pinLength, enableBiometric) },
                     )
                 }
@@ -520,8 +523,10 @@ private fun PermissionsSetupStep(
     onRequestOverlay: () -> Unit,
     onRequestNotifications: () -> Unit,
     onRequestBattery: () -> Unit,
+    onOpenAppInfo: () -> Unit,
     onFinish: () -> Unit,
 ) {
+    val statusColors = LocalShieldStatusColors.current
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -632,6 +637,78 @@ private fun PermissionsSetupStep(
                 onClick = onRequestBattery,
                 testTag = "perm_battery_button",
             )
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            // Android 13+ Allow Restricted Settings guide + Security Disclaimer
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                color = statusColors.warningContainer.copy(alpha = 0.45f),
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .border(
+                            width = 1.dp,
+                            color = statusColors.warning.copy(alpha = 0.35f),
+                            shape = RoundedCornerShape(18.dp),
+                        )
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.WarningAmber,
+                            contentDescription = null,
+                            tint = statusColors.warning,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Text(
+                            text = stringResource(R.string.perm_restricted_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = statusColors.onWarningContainer,
+                        )
+                    }
+
+                    Text(
+                        text = stringResource(R.string.perm_restricted_steps),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = statusColors.onWarningContainer.copy(alpha = 0.92f),
+                    )
+
+                    OutlinedButton(
+                        onClick = onOpenAppInfo,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("perm_open_app_info_button"),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.perm_restricted_open_app_info),
+                            style = MaterialTheme.typography.labelMedium,
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(2.dp))
+
+                    Text(
+                        text = stringResource(R.string.perm_security_warning_title),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = statusColors.onWarningContainer,
+                    )
+                    Text(
+                        text = stringResource(R.string.perm_security_warning_body),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = statusColors.onWarningContainer.copy(alpha = 0.88f),
+                    )
+                }
+            }
         }
 
         Spacer(modifier = Modifier.height(20.dp))

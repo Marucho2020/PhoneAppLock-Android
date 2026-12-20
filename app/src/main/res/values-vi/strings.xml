@@ -67,6 +67,11 @@
     <string name="perm_battery_title">Không hạn chế pin</string>
     <string name="perm_battery_desc">Tránh việc Android tự động tắt dịch vụ khóa nền sau thời gian dài.</string>
     <string name="perm_battery_recommended">Khuyên dùng</string>
+    <string name="perm_restricted_title">Android 13+: Cho phép cài đặt bị hạn chế</string>
+    <string name="perm_restricted_steps">Nếu nút cấp quyền bị mờ hoặc không bật được:\n1. Nhấn \"Mở Thông tin ứng dụng\" bên dưới.\n2. Nhấn ⋮ (góc trên bên phải) → Cho phép cài đặt bị hạn chế.\n3. Xác nhận vân tay/PIN, sau đó quay lại đây để bật quyền.</string>
+    <string name="perm_restricted_open_app_info">Mở Thông tin ứng dụng</string>
+    <string name="perm_security_warning_title">Lưu ý bảo mật &amp; Miễn trừ trách nhiệm</string>
+    <string name="perm_security_warning_body">Trước khi bật quyền bị hạn chế cho BẤT KỲ ứng dụng ngoài nào, hãy luôn kiểm tra kỹ độ tin cậy. Tuyệt đối không tin tưởng hoàn toàn file APK trôi nổi — bạn có thể kiểm tra mã nguồn (kể cả nhờ AI rà soát) và ưu tiên tự build APK trên máy tính cá nhân để an toàn nhất. Tác giả không chịu trách nhiệm đối với các bản APK bị giả mạo hoặc nhiễm mã độc từ nguồn không đáng tin cậy.</string>
 
     <!-- Dashboard -->
     <string name="dashboard_title">ShieldLock</string>

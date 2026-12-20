@@ -177,23 +177,5 @@ echo   RELEASE BUILD SUCCESSFUL!
 echo   APK File: %OUTPUT_APK%
 echo ========================================================
 echo.
-
-:: 6. Optional direct install via ADB if a device is connected over USB
-set "ADB_EXE=%ANDROID_SDK_ROOT%\platform-tools\adb.exe"
-if exist "%ADB_EXE%" (
-    set /p INSTALL_NOW="Install Release APK directly to a USB-connected phone via ADB? (Y/N): "
-    if /i "%INSTALL_NOW%"=="Y" (
-        echo [..] Checking connected devices...
-        "%ADB_EXE%" devices
-        "%ADB_EXE%" install -r "%OUTPUT_APK%"
-        if errorlevel 1 (
-            echo [WARNING] ADB install failed. Verify USB Debugging is enabled or copy ShieldLock-release.apk manually.
-        ) else (
-            echo [OK] ShieldLock Release installed successfully!
-        )
-    )
-)
-
-echo.
 pause
 endlocal

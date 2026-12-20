@@ -40,11 +40,18 @@ It is designed for handing your unlocked phone to your child or someone else whi
    - Grant the two standard system permissions: **Usage Access** and **Display over other apps**.
 4. *(Recommended)* Allow **Notifications** (for the quick *Lock now* action), set battery usage to **Unrestricted**, and tap the suggestion to lock **System Settings**.
 
-#### Tip for Android 13 / 14 / 15 if Permission Toggles Are Greyed Out
-For sideloaded APKs, Android may temporarily restrict certain settings:
-1. Open **Settings → Apps → ShieldLock**.
-2. Tap the **⋮ (three dots)** menu in the top-right corner → **Allow restricted settings**.
-3. Return to **ShieldLock** and enable the permissions normally.
+#### How to Enable Restricted Settings on Android 13 / 14 / 15
+For sideloaded APKs, Android temporarily blocks sensitive permission toggles until you allow restricted settings:
+1. Open **Settings → Apps → ShieldLock** *(or tap **Open App Info** on the first-launch permission screen)*.
+2. Tap the **⋮ (three dots)** menu in the top-right corner → select **Allow restricted settings**.
+3. Confirm with your screen lock / fingerprint / PIN.
+4. Return to **ShieldLock** and enable **Usage Access** and **Display over other apps** normally.
+
+> [!WARNING]
+> **Security Notice & Disclaimer**
+> - Before enabling **Allow restricted settings** for **any** third-party or sideloaded app, always verify the app's source and trustworthiness carefully.
+> - **Never blindly trust external APK files.** You are strongly encouraged to inspect the source code (you can also use AI tools to help audit it) and **build the APK yourself on your own PC** for maximum safety.
+> - The author accepts **no responsibility or liability** for any tampered, spoofed, malicious, or virus-infected APK files obtained from untrusted or third-party sources.
 
 ### 2. Build the APK from Source (On PC)
 
@@ -60,7 +67,6 @@ For sideloaded APKs, Android may temporarily restrict certain settings:
      - Uses your existing `my-upload-key.jks` (or `KEYSTORE_PATH` / `STORE_PASSWORD` / `KEY_PASSWORD` environment variables), or automatically generates a local release signing key (`my-upload-key.jks`) if missing.
      - Downloads and extracts **Gradle 9.3.1** into `.gradle-local\` if Gradle is not already installed (reused for future builds).
      - Builds the **Release APK** and copies it to **`ShieldLock-release.apk`** in the project root folder.
-3. If your phone is connected via USB with *USB Debugging* enabled, enter `Y` when prompted to install directly via ADB.
 
 #### Option B — Android Studio (Windows / macOS / Linux)
 1. Open **Android Studio** → **Open** → select the project root folder.
@@ -145,11 +151,18 @@ Phù hợp khi bạn mở khóa điện thoại đưa cho con hoặc người kh
    - Cấp 2 quyền hệ thống tiêu chuẩn: **Truy cập dữ liệu sử dụng (Usage Access)** và **Hiển thị trên ứng dụng khác (Display over other apps)**.
 4. *(Khuyên dùng)* Bật **Thông báo** (để có nút *Khóa ngay* nhanh), chọn **Không hạn chế pin** để Android không tự tắt dịch vụ nền, và bật khóa ứng dụng **Cài đặt hệ thống** ngay từ gợi ý trên trang chủ.
 
-#### Mẹo cho Android 13 / 14 / 15 nếu nút cấp quyền bị mờ
-Với file APK cài ngoài cửa hàng ứng dụng, Android có thể tạm khóa quyền nhạy cảm:
-1. Vào **Cài đặt → Ứng dụng → ShieldLock**.
+#### Hướng dẫn bật "Cho phép cài đặt bị hạn chế" trên Android 13 / 14 / 15
+Với file APK cài ngoài cửa hàng ứng dụng, Android sẽ tạm khóa các quyền nhạy cảm cho đến khi bạn mở cho phép:
+1. Vào **Cài đặt → Ứng dụng → ShieldLock** *(hoặc nhấn nút **Mở Thông tin ứng dụng** ngay ở màn hình cấp quyền lần đầu)*.
 2. Nhấn biểu tượng **⋮ (ba chấm)** ở góc trên bên phải → chọn **Cho phép cài đặt bị hạn chế (Allow restricted settings)**.
-3. Quay lại **ShieldLock** và cấp quyền bình thường.
+3. Xác nhận bằng khóa màn hình / vân tay / mã PIN.
+4. Quay lại **ShieldLock** và bật **Truy cập dữ liệu sử dụng** cùng **Hiển thị trên ứng dụng khác** bình thường.
+
+> [!WARNING]
+> **Lưu ý bảo mật & Miễn trừ trách nhiệm**
+> - Trước khi bật **Cho phép cài đặt bị hạn chế** cho **bất kỳ** ứng dụng ngoài nào, hãy luôn kiểm tra đầy đủ độ tin cậy và nguồn gốc của ứng dụng đó.
+> - **Tuyệt đối không tin tưởng hoàn toàn các file APK tải từ bên ngoài.** Bạn có thể kiểm tra mã nguồn (kể cả sử dụng các công cụ AI để hỗ trợ rà soát) và **ưu tiên tự build file APK trên máy tính cá nhân** rồi cài vào máy để đảm bảo an toàn nhất.
+> - Tác giả **không chịu bất kỳ trách nhiệm nào** đối với các file APK bị giả mạo, chỉnh sửa trái phép hoặc chứa mã độc/virus từ nguồn không đáng tin cậy.
 
 ### 2. Tự build file APK từ mã nguồn trên máy tính
 
@@ -165,7 +178,6 @@ Với file APK cài ngoài cửa hàng ứng dụng, Android có thể tạm kh�
      - Dùng `my-upload-key.jks` sẵn có (hoặc biến môi trường `KEYSTORE_PATH` / `STORE_PASSWORD` / `KEY_PASSWORD`), hoặc tự động tạo khóa ký Release cục bộ (`my-upload-key.jks`) nếu chưa có.
      - Tự động tải và giải nén đúng phiên bản **Gradle 9.3.1** vào thư mục cục bộ `.gradle-local\` nếu máy chưa cài Gradle (tái sử dụng cho các lần build sau).
      - Build **bản Release** và đặt sẵn file **`ShieldLock-release.apk`** ngay tại thư mục gốc.
-3. Cuối quá trình, nếu bạn đã cắm điện thoại bật *Gỡ lỗi USB (USB Debugging)*, nhập `Y` để cài thẳng APK lên máy qua ADB.
 
 #### Cách B — Dùng Android Studio (Windows / macOS / Linux)
 1. Mở **Android Studio** → chọn **Open** → trỏ tới thư mục dự án.
