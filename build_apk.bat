@@ -56,7 +56,7 @@ if not defined ANDROID_SDK_ROOT (
 if not defined ANDROID_HOME set "ANDROID_HOME=%ANDROID_SDK_ROOT%"
 echo [OK] Android SDK: "%ANDROID_SDK_ROOT%"
 
-:: 3. Tu dong giai ma debug.keystore neu chua co (chi dung khi xuat ZIP)
+:: 3. Tu dong tao/copy debug.keystore neu chua co tren PC
 if not exist "debug.keystore" (
     if exist "debug.keystore.base64" (
         echo [..] Dang khoi tao debug.keystore tu debug.keystore.base64...
@@ -66,11 +66,22 @@ if not exist "debug.keystore" (
             pause
             exit /b 1
         )
-        echo [OK] Da tao debug.keystore.
+        echo [OK] Da tao debug.keystore tu file base64.
+    ) else if exist "%USERPROFILE%\.android\debug.keystore" (
+        echo [..] Dang copy debug.keystore mac dinh cua Android...
+        copy /y "%USERPROFILE%\.android\debug.keystore" "debug.keystore" >nul
+        echo [OK] Da copy debug.keystore.
     ) else (
-        echo [LOI] Khong tim thay debug.keystore va debug.keystore.base64.
-        pause
-        exit /b 1
+        echo [..] Chua co debug.keystore, dang tu tao moi bang keytool...
+        for %%I in ("%JAVA_EXE%") do set "KEYTOOL_EXE=%%~dpIkeytool.exe"
+        if not exist "%KEYTOOL_EXE%" set "KEYTOOL_EXE=keytool"
+        "%KEYTOOL_EXE%" -genkeypair -v -keystore "debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+        if errorlevel 1 (
+            echo [LOI] Khong tao duoc debug.keystore bang keytool.
+            pause
+            exit /b 1
+        )
+        echo [OK] Da tao debug.keystore cuc bo moi.
     )
 )
 
