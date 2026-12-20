@@ -85,23 +85,77 @@ if not exist "debug.keystore" (
     )
 )
 
-:: 4. Tien hanh build APK Debug
+:: 4. Tim hoac tu dong tai Gradle 9.3.1 ve thu muc cuc bo .gradle-local
+echo.
+echo [..] Dang kiem tra Gradle...
+
+set "GRADLE_VER=9.3.1"
+set "GRADLE_CMD="
+set "USE_WRAPPER_JAR=0"
+set "GRADLE_LOCAL=%~dp0.gradle-local"
+set "GRADLE_ZIP=%GRADLE_LOCAL%\gradle-%GRADLE_VER%-bin.zip"
+set "GRADLE_URL=https://services.gradle.org/distributions/gradle-%GRADLE_VER%-bin.zip"
+set "GRADLE_LOCAL_BIN=%GRADLE_LOCAL%\gradle-%GRADLE_VER%\bin\gradle.bat"
+
+if exist "gradlew.bat" (
+    set "GRADLE_CMD=gradlew.bat"
+    echo [OK] Dung gradlew.bat co san.
+    goto :RUN_BUILD
+)
+if exist "gradle\wrapper\gradle-wrapper.jar" (
+    set "USE_WRAPPER_JAR=1"
+    echo [OK] Dung gradle-wrapper.jar co san.
+    goto :RUN_BUILD
+)
+where gradle >nul 2>nul
+if not errorlevel 1 (
+    set "GRADLE_CMD=gradle"
+    echo [OK] Dung gradle da cai tren may.
+    goto :RUN_BUILD
+)
+if exist "%GRADLE_LOCAL_BIN%" (
+    set "GRADLE_CMD=%GRADLE_LOCAL_BIN%"
+    echo [OK] Dung Gradle %GRADLE_VER% da tai san trong .gradle-local.
+    goto :RUN_BUILD
+)
+
+echo [..] May chua co Gradle, dang tu dong tai Gradle %GRADLE_VER%...
+if not exist "%GRADLE_LOCAL%" mkdir "%GRADLE_LOCAL%"
+
+powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $ProgressPreference = 'SilentlyContinue'; Invoke-WebRequest -Uri '%GRADLE_URL%' -OutFile '%GRADLE_ZIP%'"
+if errorlevel 1 (
+    echo [LOI] Khong tai duoc Gradle %GRADLE_VER%. Kiem tra ket noi mang.
+    pause
+    exit /b 1
+)
+
+echo [..] Dang giai nen Gradle %GRADLE_VER%...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -Path '%GRADLE_ZIP%' -DestinationPath '%GRADLE_LOCAL%' -Force"
+if errorlevel 1 (
+    echo [LOI] Khong giai nen duoc file Gradle zip.
+    pause
+    exit /b 1
+)
+
+del /q "%GRADLE_ZIP%" >nul 2>nul
+if not exist "%GRADLE_LOCAL_BIN%" (
+    echo [LOI] Giai nen xong nhung khong thay gradle.bat.
+    pause
+    exit /b 1
+)
+set "GRADLE_CMD=%GRADLE_LOCAL_BIN%"
+echo [OK] Da tai va giai nen Gradle %GRADLE_VER% thanh cong.
+
+:RUN_BUILD
+:: 5. Tien hanh build APK Debug
 echo.
 echo [..] Dang build APK Debug (lan dau co the mat vai phut de tai thu vien)...
 echo.
 
-if exist "gradlew.bat" (
-    call gradlew.bat :app:assembleDebug
-) else if exist "gradle\wrapper\gradle-wrapper.jar" (
+if "%USE_WRAPPER_JAR%"=="1" (
     "%JAVA_EXE%" "-Dorg.gradle.appname=gradlew" -classpath "%~dp0gradle\wrapper\gradle-wrapper.jar" org.gradle.wrapper.GradleWrapperMain :app:assembleDebug
 ) else (
-    where gradle >nul 2>nul
-    if errorlevel 1 (
-        echo [LOI] Khong tim thay gradlew.bat, gradle-wrapper.jar hoac gradle tren may.
-        pause
-        exit /b 1
-    )
-    call gradle :app:assembleDebug
+    call "%GRADLE_CMD%" :app:assembleDebug
 )
 
 if errorlevel 1 (
