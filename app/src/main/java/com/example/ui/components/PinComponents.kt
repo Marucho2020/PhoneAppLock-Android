@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Backspace
+import androidx.compose.material.icons.rounded.Face
 import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -46,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.theme.PlusJakartaSansFamily
+import com.example.util.PermissionHelper
 import kotlin.math.roundToInt
 
 @Composable
@@ -153,10 +156,12 @@ fun PinKeypad(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (showBiometricButton) {
+                val context = LocalContext.current
+                val hasFace = remember(context) { PermissionHelper.hasFaceHardware(context) }
                 PinIconKey(
                     icon = {
                         Icon(
-                            imageVector = Icons.Rounded.Fingerprint,
+                            imageVector = if (hasFace) Icons.Rounded.Face else Icons.Rounded.Fingerprint,
                             contentDescription = stringResource(R.string.cd_use_biometric),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(30.dp),

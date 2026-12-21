@@ -31,6 +31,8 @@ class LockOverlayActivity : AppCompatActivity() {
     private var targetLabel by mutableStateOf("")
     private var configState by mutableStateOf(LockConfig())
     private var biometricPromptedForPackage: String? = null
+    private var activeBiometricCancel: (() -> Unit)? = null
+    private var unlocked = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -96,12 +98,31 @@ class LockOverlayActivity : AppCompatActivity() {
         }
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            maybeTriggerBiometric()
+        }
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        cancelActiveBiometric()
+        unlocked = false
         readIntent(intent)
         biometricPromptedForPackage = null
         maybeTriggerBiometric()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        cancelActiveBiometric()
+    }
+
+    override fun onDestroy() {
+        cancelActiveBiometric()
+        super.onDestroy()
     }
 
     private fun readIntent(intent: Intent?) {
@@ -111,6 +132,7 @@ class LockOverlayActivity : AppCompatActivity() {
     }
 
     private fun maybeTriggerBiometric() {
+        if (unlocked || isFinishing || isDestroyed || !hasWindowFocus()) return
         val pkg = targetPackage
         if (pkg.isBlank() || biometricPromptedForPackage == pkg) return
         if (!configState.hasPinSet || !configState.isBiometricEnabled) return
@@ -119,25 +141,40 @@ class LockOverlayActivity : AppCompatActivity() {
 
         biometricPromptedForPackage = pkg
         window.decorView.post {
-            if (!isFinishing && !isDestroyed) {
+            if (!unlocked && !isFinishing && !isDestroyed && hasWindowFocus()) {
                 launchBiometricPrompt()
             }
         }
     }
 
     private fun launchBiometricPrompt() {
+        if (unlocked || isFinishing || isDestroyed) return
+        cancelActiveBiometric()
         val label = targetLabel.ifBlank { getString(R.string.app_name) }
-        BiometricHelper.showPrompt(
+        activeBiometricCancel = BiometricHelper.showPrompt(
             activity = this,
             title = getString(R.string.lock_biometric_title, label),
             subtitle = getString(R.string.lock_biometric_subtitle),
             negativeButtonText = getString(R.string.lock_biometric_negative),
-            onSuccess = { handleUnlockSuccess() },
-            onFallbackToPin = { /* User stays on PIN keypad */ },
+            onSuccess = {
+                activeBiometricCancel = null
+                handleUnlockSuccess()
+            },
+            onFallbackToPin = {
+                activeBiometricCancel = null
+            },
         )
     }
 
+    private fun cancelActiveBiometric() {
+        activeBiometricCancel?.invoke()
+        activeBiometricCancel = null
+    }
+
     private fun handleUnlockSuccess() {
+        if (unlocked) return
+        unlocked = true
+        cancelActiveBiometric()
         app.sessionLockManager.onAppUnlocked(targetPackage, configState.lockMode)
         ServiceController.startOrRefresh(this)
         finish()

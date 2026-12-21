@@ -117,8 +117,10 @@
     <!-- Settings Screen -->
     <string name="settings_title">Settings</string>
     <string name="settings_section_security">Security</string>
-    <string name="settings_biometric_title">Biometric unlock</string>
-    <string name="settings_biometric_desc">Use fingerprint or face recognition on lock screens</string>
+    <string name="settings_biometric_title">Face &amp; fingerprint unlock</string>
+    <string name="settings_biometric_desc">Auto-unlocks right after face match; falls back to fingerprint or PIN on older devices</string>
+    <string name="settings_face_instant_title">System Face Unlock confirmation</string>
+    <string name="settings_face_instant_desc">Still asked to tap Confirm after face match? Open device Security settings to turn off \"Always require confirmation\"</string>
     <string name="settings_change_pin_title">Change PIN</string>
     <string name="settings_change_pin_desc">Currently using %1$d-digit PIN</string>
     <string name="settings_self_guard_title">ShieldLock self-guard</string>
@@ -148,7 +150,7 @@
     <string name="lock_wrong_pin">Incorrect PIN (%1$d/%2$d)</string>
     <string name="lock_too_many_attempts">Too many attempts. Try again in %1$ds</string>
     <string name="lock_biometric_title">Unlock %1$s</string>
-    <string name="lock_biometric_subtitle">Verify your fingerprint or face</string>
+    <string name="lock_biometric_subtitle">Look at the screen or use fingerprint</string>
     <string name="lock_biometric_negative">Use PIN</string>
     <string name="lock_return_home">Back to Home</string>
 

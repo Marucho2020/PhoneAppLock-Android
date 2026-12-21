@@ -23,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.Face
 import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Password
@@ -112,9 +113,10 @@ fun SettingsScreen(
 
             // Security section
             item {
+                val hasFace = remember(context) { PermissionHelper.hasFaceHardware(context) }
                 SettingsSection(title = stringResource(R.string.settings_section_security)) {
                     SettingsSwitchRow(
-                        icon = Icons.Rounded.Fingerprint,
+                        icon = if (hasFace) Icons.Rounded.Face else Icons.Rounded.Fingerprint,
                         title = stringResource(R.string.settings_biometric_title),
                         subtitle = if (perms.isBiometricAvailable) {
                             stringResource(R.string.settings_biometric_desc)
@@ -126,6 +128,18 @@ fun SettingsScreen(
                         onCheckedChange = onBiometricToggle,
                         testTag = "settings_biometric_switch",
                     )
+
+                    if (hasFace && perms.isBiometricAvailable && config.isBiometricEnabled) {
+                        SectionDivider()
+
+                        SettingsClickRow(
+                            icon = Icons.Rounded.Face,
+                            title = stringResource(R.string.settings_face_instant_title),
+                            subtitle = stringResource(R.string.settings_face_instant_desc),
+                            onClick = { PermissionHelper.openBiometricSettings(context) },
+                            testTag = "settings_face_instant_row",
+                        )
+                    }
 
                     SectionDivider()
 

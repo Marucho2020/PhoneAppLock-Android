@@ -1,6 +1,6 @@
 # ShieldLock
 
-**English** | [Tiếng Việt](#tiếng-việt)
+**English** | [Tiếng Việt](#tiếng-việt) | [Changelog](CHANGELOG.md)
 
 ---
 
@@ -23,7 +23,7 @@ It is designed for handing your unlocked phone to your child or someone else whi
 - **2 Smart Lock Modes**:
   - **Session Unlock (Default):** Authenticate **once** to unlock all selected apps until the **screen turns off** (includes a quick **Lock now** button on the dashboard and notification so you can re-lock instantly before handing over the phone).
   - **Instant Re-lock:** Automatically re-locks each protected app right after you leave it or switch to another app.
-- **Fingerprint / Face Unlock + Backup PIN:** Uses system `BiometricPrompt` together with a 4- or 6-digit PIN stored locally as a salted `PBKDF2WithHmacSHA256` hash. Includes a 30-second lockout after 5 consecutive wrong attempts.
+- **Instant Face Unlock + Fingerprint & Backup PIN:** Configured by default with **no extra confirmation tap** (`setConfirmationRequired(false)`) using Android's native `BiometricPrompt` (Android 10+) so recognized faces unlock immediately without interruption. Older or fingerprint-only devices automatically fall back to Fingerprint or the local 4-/6-digit PIN (salted `PBKDF2WithHmacSHA256` hash, with a 30-second lockout after 5 consecutive wrong attempts).
 - **Self-Guard Protection:** Always requires authentication to open **ShieldLock** itself, plus a one-tap suggestion to lock **System Settings** so children cannot accidentally disable permissions or uninstall the app.
 - **Battery-Optimized (*Zero-Idle Monitoring*):** Monitoring stops completely (**0% CPU**) when the screen is off, when the session is unlocked (Session mode), or when master protection is paused.
 - **Strict Local Privacy:** No `INTERNET` permission, no ads, no analytics, no `AccessibilityService`, and no `QUERY_ALL_PACKAGES`.
@@ -104,18 +104,23 @@ No `INTERNET` permission is declared. No data ever leaves your device.
 
 ### 4. Troubleshooting
 
+- **Face Unlock still asks to tap Confirm after recognizing your face:**
+  ShieldLock disables confirmation by default so Face Unlock opens apps immediately. If your phone's Android ROM still enforces a confirmation tap, open **Settings → Security → System Face Unlock confirmation** inside ShieldLock and turn off *"Always require confirmation"* in your device's Face Unlock settings.
 - **Background service killed by OEM battery saver (Xiaomi, OPPO, Vivo, Samsung, etc.):**
   Set **ShieldLock** battery mode to **Unrestricted** and enable **Autostart** if your device provides it.
 - **Signature conflict when updating:**
-  Each PC generates its own `debug.keystore`. If switching between a self-built APK and a Release APK, uninstall the previous version first.
+  Each PC generates its own signing key (`my-upload-key.jks` / `debug.keystore`). If switching between a self-built APK and a Release APK, uninstall the previous version first.
 - **Forgot backup PIN:**
   Because all data is strictly local with no cloud account, clear app data or uninstall/reinstall **ShieldLock** to set a new PIN.
+
+### 5. Changelog
+See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
 ---
 
 ## Tiếng Việt
 
-[English](#english) | **Tiếng Việt**
+[English](#english) | **Tiếng Việt** | [Nhật ký thay đổi (Changelog)](CHANGELOG.md)
 
 **ShieldLock** là ứng dụng khóa ứng dụng cá nhân trên Android, chạy **100% cục bộ** (không tài khoản, không đám mây, không dùng Internet), tối ưu pin tối đa và hỗ trợ giao diện **Tiếng Việt / English** tự động Sáng / Tối.
 
@@ -134,7 +139,7 @@ Phù hợp khi bạn mở khóa điện thoại đưa cho con hoặc người kh
 - **2 chế độ khóa thông minh**:
   - **Mở khóa theo phiên (Mặc định):** Xác thực mở khóa **1 lần duy nhất** để dùng toàn bộ ứng dụng đã chọn cho đến khi **tắt màn hình** (có thêm nút **Khóa ngay** trên trang chủ và thanh thông báo để khóa lại tức thì trước khi đưa máy cho con).
   - **Khóa ngay khi thoát:** Tự động khóa lại mỗi ứng dụng ngay sau khi bạn thoát ra màn hình chính hoặc chuyển sang ứng dụng khác.
-- **Vân tay / Khuôn mặt + Mã PIN riêng:** Hỗ trợ sinh trắc học có sẵn trên máy kết hợp mã PIN dự phòng 4 hoặc 6 chữ số (lưu băm bảo mật `PBKDF2WithHmacSHA256` kèm muối ngẫu nhiên cục bộ). Tự khóa tạm 30 giây nếu nhập sai 5 lần liên tiếp.
+- **Mở khóa Khuôn mặt tức thì + Vân tay & Mã PIN riêng:** Mặc định **không yêu cầu xác nhận 2 lần** (`setConfirmationRequired(false)`) trên `BiometricPrompt` gốc của Android 10+ — nhận diện được khuôn mặt là tự mở khóa luôn để không làm gián đoạn thao tác. Máy đời cũ không có nhận diện khuôn mặt tự động dùng **Vân tay** hoặc **Mã PIN** 4/6 số (lưu băm bảo mật `PBKDF2WithHmacSHA256` kèm muối ngẫu nhiên cục bộ, khóa tạm 30 giây nếu sai 5 lần liên tiếp).
 - **Tự bảo vệ ứng dụng:** Yêu cầu xác thực mỗi khi mở chính **ShieldLock**, kèm thẻ gợi ý khóa nhanh ứng dụng **Cài đặt hệ thống (Settings)** để tránh trẻ vô tình tắt quyền hoặc gỡ app.
 - **Tối ưu pin tối đa (*Zero-Idle*):** Bộ giám sát tự động **dừng hoàn toàn (0% CPU)** khi tắt màn hình, khi phiên đang mở khóa (chế độ mặc định), hoặc khi tạm tắt bảo vệ.
 - **Quyền riêng tư tuyệt đối:** Không yêu cầu quyền `INTERNET`, không quảng cáo, không thu thập dữ liệu, không dùng `AccessibilityService`, không dùng `QUERY_ALL_PACKAGES`.
@@ -215,9 +220,14 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ### 4. Xử lý sự cố thường gặp
 
+- **Nhận diện khuôn mặt xong nhưng hệ điều hành vẫn hiện nút Xác nhận:**
+  ShieldLock mặc định tắt bước xác nhận 2 lần để nhận diện là mở ngay. Tuy nhiên một số hãng máy/ROM Android có cài đặt bảo mật riêng ghi đè yêu cầu này — bạn chỉ cần vào **Cài đặt → Bảo mật → Cài đặt xác nhận khuôn mặt của máy** ngay trong ShieldLock để tắt mục *"Luôn yêu cầu xác nhận"*.
 - **Dịch vụ nền bị dừng trên một số hãng máy (Xiaomi, OPPO, Vivo, Samsung...):**
   Vào *Cài đặt pin* của máy, đặt **ShieldLock** sang **Không hạn chế (Unrestricted)** và bật quyền **Tự khởi chạy (Autostart)** nếu có.
 - **Cài đè phiên bản APK mới báo xung đột chữ ký:**
-  Do mỗi máy tự build bằng `debug.keystore` riêng khác nhau, nếu chuyển từ bản tự build sang bản trong Releases (hoặc ngược lại), hãy gỡ bản cũ trước khi cài bản mới.
+  Do mỗi máy tự build bằng khóa ký riêng (`my-upload-key.jks` / `debug.keystore`), nếu chuyển từ bản tự build sang bản trong Releases (hoặc ngược lại), hãy gỡ bản cũ trước khi cài bản mới.
 - **Quên mã PIN dự phòng:**
   Vì ứng dụng lưu hoàn toàn cục bộ và không dùng tài khoản đám mây, nếu quên PIN hãy gỡ cài đặt (hoặc xóa dữ liệu ứng dụng) rồi thiết lập lại từ đầu.
+
+### 5. Nhật ký thay đổi (Changelog)
+Xem chi tiết các bản cập nhật tại [CHANGELOG.md](CHANGELOG.md).

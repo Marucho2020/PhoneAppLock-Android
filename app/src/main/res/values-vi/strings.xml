@@ -117,8 +117,10 @@
     <!-- Settings Screen -->
     <string name="settings_title">Cài đặt</string>
     <string name="settings_section_security">Bảo mật</string>
-    <string name="settings_biometric_title">Mở khóa sinh trắc học</string>
-    <string name="settings_biometric_desc">Dùng vân tay hoặc khuôn mặt trên màn hình khóa</string>
+    <string name="settings_biometric_title">Mở khóa khuôn mặt &amp; vân tay</string>
+    <string name="settings_biometric_desc">Tự mở ngay khi nhận diện khuôn mặt; máy không có khuôn mặt dùng vân tay hoặc mã PIN</string>
+    <string name="settings_face_instant_title">Cài đặt xác nhận khuôn mặt của máy</string>
+    <string name="settings_face_instant_desc">Nếu hệ thống vẫn hỏi bấm xác nhận sau khi nhận diện mặt, hãy mở Cài đặt bảo mật để tắt mục \"Luôn yêu cầu xác nhận\"</string>
     <string name="settings_change_pin_title">Đổi mã PIN</string>
     <string name="settings_change_pin_desc">Đang dùng mã PIN %1$d chữ số</string>
     <string name="settings_self_guard_title">Tự bảo vệ ShieldLock</string>
@@ -148,7 +150,7 @@
     <string name="lock_wrong_pin">Sai mã PIN (%1$d/%2$d)</string>
     <string name="lock_too_many_attempts">Thử sai quá nhiều lần. Vui lòng đợi %1$d giây</string>
     <string name="lock_biometric_title">Mở khóa %1$s</string>
-    <string name="lock_biometric_subtitle">Xác thực vân tay hoặc khuôn mặt</string>
+    <string name="lock_biometric_subtitle">Nhìn vào màn hình hoặc chạm vân tay</string>
     <string name="lock_biometric_negative">Dùng mã PIN</string>
     <string name="lock_return_home">Về màn hình chính</string>
 

@@ -76,14 +76,26 @@ object PermissionHelper {
     fun isBiometricAvailable(context: Context): Boolean {
         return try {
             val manager = BiometricManager.from(context)
-            val result = manager.canAuthenticate(
-                BiometricManager.Authenticators.BIOMETRIC_STRONG or
-                    BiometricManager.Authenticators.BIOMETRIC_WEAK
-            )
+            val result = manager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_WEAK)
             result == BiometricManager.BIOMETRIC_SUCCESS
         } catch (_: Exception) {
             false
         }
+    }
+
+    fun hasFaceHardware(context: Context): Boolean {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            context.packageManager.hasSystemFeature(PackageManager.FEATURE_FACE)
+    }
+
+    fun openBiometricSettings(context: Context) {
+        val primary = Intent(Settings.ACTION_SECURITY_SETTINGS).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        val fallback = Intent(Settings.ACTION_SETTINGS).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        safeStart(context, primary, fallback)
     }
 
     fun openUsageAccessSettings(context: Context) {
